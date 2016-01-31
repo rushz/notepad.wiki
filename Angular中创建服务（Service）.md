@@ -28,5 +28,27 @@ myModule.factory('serviceId', function() {
 除了constant，本质上，其它四种注册方便最终都是调用provider完成服务的组成。
 constant注册的服务，可以注入模块的config阶段，其它方式注册的不能。
 
+1. value： 注册一个变量，或者已经实例化的对象。  
+2. service：注册实例的构造函数，系统自动调用该构造函数初始化服务对象。  
+3. factory：注册一个函数，系统自动调用该函数，函数的返回值作为服务对象。  
+4. provider：注册一个对象，该对象必须保护$get方法，系统自动调用$get方法，方法的返回值作为服务对象。  
+
+一下一种注册形式注册的服务，是等价的。  
+
+`fuction Service(){}`
+
+`$provide.provider('myService', {
+    $get: function() {
+      return new Service();
+    }
+});`
+
+`$provide.factory('myService', function(){
+    return new Service();
+});`
+
+`$provide.service('myService', Service);`
+
+`$provide.value('myService', new Service());`
 
 

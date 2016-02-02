@@ -13,16 +13,20 @@
 1. 通过Module提供的provider、factory、service、value和constant注册服务。  
 2. 通过$provider服务提供的相关函数，注册服务。  
 
-`var myModule = angular.module('myModule', []);
+```
+var myModule = angular.module('myModule', []);
 myModule.factory('serviceId', function() {
   return serviceInstance;
-});`
+});
+```
 
-`angular.module('myModule', [], function($provide) {
+```
+angular.module('myModule', [], function($provide) {
   $provide.factory('serviceId', function() {
     return serviceInstance;
   });
-});`
+});
+```
 
 ## provider、factory、service、value和constant的区别
 除了constant，本质上，其它四种注册方便最终都是调用provider完成服务的组成。
@@ -36,28 +40,38 @@ constant注册的服务，是常量，并且可以注入模块的config阶段，
 
 一下一种注册形式注册的服务，是等价的。  
 
-`fuction Service(){}`
+```
+fuction Service(){}
+```
 
-`$provide.provider('myService', {
+```
+$provide.provider('myService', {
     $get: function() {
       return new Service();
     }
-});`
+});
+```
 
-`$provide.factory('myService', function(){
+```
+$provide.factory('myService', function(){
     return new Service();
-});`
+});
+```
 
-`$provide.service('myService', Service);`
+```
+$provide.service('myService', Service);
+```
 
-`$provide.value('myService', new Service());`
+```
+$provide.value('myService', new Service());
+```
 
 ## decorator方法
 decorator方法用于装饰服务对象，可以对服务对象装饰，或修改后，再返回。  
 
-`
+```
 $provide.decorator('myService2', function(myService) {
     myService.name = "decorator";
     return myService;
 });
-`
+```
